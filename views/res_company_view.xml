@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_company_form_inherit_epayroll" model="ir.ui.view">
+            <field name="name">res.company.form.inherit.epayroll</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Electronic Payroll (DIAN)" name="dian_payroll">
+                        <group>
+                            <group string="DIAN Credentials">
+                                <field name="dian_environment"/>
+                                <field name="dian_software_id"/>
+                                <field name="dian_software_pin"/>
+                                <field name="dian_test_set_id" 
+                                       invisible="dian_environment == '1'"
+                                       required="dian_environment == '2'"/>
+                            </group>
+                            <group string="Digital Certificate">
+                                <field name="certificate_file_payroll" filename="certificate_filename"/>
+                                <field name="certificate_key_payroll" password="True"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
